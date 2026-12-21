@@ -1,0 +1,13 @@
+{
+  "domain": "vrr_efa",
+  "name": "VRR Fahrplanauskunft",
+  "codeowners": ["@tonightthenight"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/tonightthenight/ha-vrr-efa",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/tonightthenight/ha-vrr-efa/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

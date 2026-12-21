@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "VRR Fahrplanauskunft",
+        "description": "Was möchtest du einrichten?",
+        "menu_options": {
+          "departures": "Abfahrtsmonitor für eine Haltestelle",
+          "origin": "Verbindung von Start nach Ziel (Pendler)"
+        }
+      },
+      "departures": {
+        "title": "Haltestelle suchen",
+        "data": {
+          "search": "Haltestelle"
+        },
+        "data_description": {
+          "search": "Zum Beispiel „Essen Hbf“ oder „Gelsenkirchen Buer Rathaus“."
+        }
+      },
+      "departures_select": {
+        "title": "Haltestelle auswählen",
+        "data": {
+          "selection": "Haltestelle"
+        }
+      },
+      "departures_options": {
+        "title": "Abfahrtsmonitor: {stop}",
+        "data": {
+          "limit": "Anzahl Abfahrten",
+          "offset": "Vorlaufzeit (Minuten)",
+          "lines": "Nur diese Linien",
+          "products": "Verkehrsmittel",
+          "scan_interval": "Aktualisierungsintervall (Sekunden)"
+        },
+        "data_description": {
+          "offset": "Abfahrten, die früher fahren, werden ausgeblendet, z. B. der Fußweg zur Haltestelle.",
+          "lines": "Kommagetrennt, z. B. „302, U11, S2“. Leer = alle Linien."
+        }
+      },
+      "origin": {
+        "title": "Start suchen",
+        "data": {
+          "search": "Haltestelle"
+        },
+        "data_description": {
+          "search": "Zum Beispiel „Essen Hbf“ oder „Gelsenkirchen Buer Rathaus“."
+        }
+      },
+      "origin_select": {
+        "title": "Start auswählen",
+        "data": {
+          "selection": "Haltestelle"
+        }
+      },
+      "destination": {
+        "title": "Ziel suchen",
+        "description": "Start: {origin}",
+        "data": {
+          "search": "Haltestelle"
+        },
+        "data_description": {
+          "search": "Zum Beispiel „Essen Hbf“ oder „Gelsenkirchen Buer Rathaus“."
+        }
+      },
+      "destination_select": {
+        "title": "Ziel auswählen",
+        "data": {
+          "selection": "Haltestelle"
+        }
+      },
+      "connection_options": {
+        "title": "Verbindung: {route}",
+        "data": {
+          "limit": "Anzahl Verbindungen",
+          "offset": "Frühestens abfahren in (Minuten)",
+          "max_changes": "Maximale Umstiege",
+          "scan_interval": "Aktualisierungsintervall (Sekunden)"
+        },
+        "data_description": {
+          "offset": "Zum Beispiel die Zeit, die du bis zur Haltestelle brauchst.",
+          "max_changes": "9 = keine Begrenzung."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Die VRR-Schnittstelle ist nicht erreichbar.",
+      "no_stops": "Keine Haltestelle gefunden. Bitte Ort und Haltestelle angeben, z. B. „Essen Hbf“.",
+      "same_stop": "Start und Ziel dürfen nicht gleich sein."
+    },
+    "abort": {
+      "already_configured": "Diese Verbindung ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Einstellungen",
+        "data": {
+          "limit": "Anzahl Verbindungen",
+          "offset": "Frühestens abfahren in (Minuten)",
+          "lines": "Nur diese Linien",
+          "products": "Verkehrsmittel",
+          "scan_interval": "Aktualisierungsintervall (Sekunden)",
+          "max_changes": "Maximale Umstiege"
+        },
+        "data_description": {
+          "offset": "Zum Beispiel die Zeit, die du bis zur Haltestelle brauchst.",
+          "lines": "Kommagetrennt, z. B. „302, U11, S2“. Leer = alle Linien.",
+          "max_changes": "9 = keine Begrenzung."
+        }
+      }
+    }
+  },
+  "selector": {
+    "products": {
+      "options": {
+        "train": "Zug (RE/RB/IC/ICE)",
+        "suburban": "S-Bahn",
+        "subway": "U-Bahn / Stadtbahn",
+        "tram": "Straßenbahn",
+        "bus": "Bus (inkl. Schnellbus, AST, SEV)",
+        "other": "Sonstige (Schiff, Seilbahn …)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_departure": {
+        "name": "Nächste Abfahrt"
+      },
+      "next_departure_delay": {
+        "name": "Verspätung nächste Abfahrt"
+      },
+      "next_connection": {
+        "name": "Nächste Verbindung"
+      },
+      "arrival": {
+        "name": "Ankunft"
+      },
+      "delay": {
+        "name": "Verspätung"
+      },
+      "duration": {
+        "name": "Fahrtdauer"
+      }
+    }
+  }
+}

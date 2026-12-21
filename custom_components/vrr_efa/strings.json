@@ -1,0 +1,149 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "VRR timetable",
+        "description": "What would you like to set up?",
+        "menu_options": {
+          "departures": "Departure board for a stop",
+          "origin": "Connection from start to destination (commuter)"
+        }
+      },
+      "departures": {
+        "title": "Search stop",
+        "data": {
+          "search": "Stop"
+        },
+        "data_description": {
+          "search": "For example “Essen Hbf” or “Gelsenkirchen Buer Rathaus”."
+        }
+      },
+      "departures_select": {
+        "title": "Select stop",
+        "data": {
+          "selection": "Stop"
+        }
+      },
+      "departures_options": {
+        "title": "Departure board: {stop}",
+        "data": {
+          "limit": "Number of departures",
+          "offset": "Lead time (minutes)",
+          "lines": "Only these lines",
+          "products": "Means of transport",
+          "scan_interval": "Update interval (seconds)"
+        },
+        "data_description": {
+          "offset": "Departures earlier than this are hidden, e.g. your walk to the stop.",
+          "lines": "Comma separated, e.g. “302, U11, S2”. Empty = all lines."
+        }
+      },
+      "origin": {
+        "title": "Search start",
+        "data": {
+          "search": "Stop"
+        },
+        "data_description": {
+          "search": "For example “Essen Hbf” or “Gelsenkirchen Buer Rathaus”."
+        }
+      },
+      "origin_select": {
+        "title": "Select start",
+        "data": {
+          "selection": "Stop"
+        }
+      },
+      "destination": {
+        "title": "Search destination",
+        "description": "Start: {origin}",
+        "data": {
+          "search": "Stop"
+        },
+        "data_description": {
+          "search": "For example “Essen Hbf” or “Gelsenkirchen Buer Rathaus”."
+        }
+      },
+      "destination_select": {
+        "title": "Select destination",
+        "data": {
+          "selection": "Stop"
+        }
+      },
+      "connection_options": {
+        "title": "Connection: {route}",
+        "data": {
+          "limit": "Number of connections",
+          "offset": "Depart no earlier than (minutes)",
+          "max_changes": "Maximum changes",
+          "scan_interval": "Update interval (seconds)"
+        },
+        "data_description": {
+          "offset": "For example the time you need to reach the stop.",
+          "max_changes": "9 = no limit."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the VRR service.",
+      "no_stops": "No stop found. Please give town and stop, e.g. “Essen Hbf”.",
+      "same_stop": "Start and destination must differ."
+    },
+    "abort": {
+      "already_configured": "This connection is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings",
+        "data": {
+          "limit": "Number of connections",
+          "offset": "Depart no earlier than (minutes)",
+          "lines": "Only these lines",
+          "products": "Means of transport",
+          "scan_interval": "Update interval (seconds)",
+          "max_changes": "Maximum changes"
+        },
+        "data_description": {
+          "offset": "For example the time you need to reach the stop.",
+          "lines": "Comma separated, e.g. “302, U11, S2”. Empty = all lines.",
+          "max_changes": "9 = no limit."
+        }
+      }
+    }
+  },
+  "selector": {
+    "products": {
+      "options": {
+        "train": "Train (RE/RB/IC/ICE)",
+        "suburban": "S-Bahn",
+        "subway": "Underground / light rail",
+        "tram": "Tram",
+        "bus": "Bus (incl. express, on-demand, replacement)",
+        "other": "Other (ferry, cable car …)"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_departure": {
+        "name": "Next departure"
+      },
+      "next_departure_delay": {
+        "name": "Delay of next departure"
+      },
+      "next_connection": {
+        "name": "Next connection"
+      },
+      "arrival": {
+        "name": "Arrival"
+      },
+      "delay": {
+        "name": "Delay"
+      },
+      "duration": {
+        "name": "Travel time"
+      }
+    }
+  }
+}
