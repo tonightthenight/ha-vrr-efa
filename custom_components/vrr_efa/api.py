@@ -6,6 +6,9 @@ This module has no Home Assistant dependency so it can be tested on its own.
 from __future__ import annotations
 
 import asyncio
+import html
+import re
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import Any
@@ -40,6 +43,33 @@ class Stop:
 
 
 @dataclass(slots=True)
+class Message:
+    """A disruption or service notice attached to a departure or leg."""
+
+    id: str
+    type: str
+    priority: str
+    title: str
+    text: str
+    url: str | None = None
+    valid_from: str | None = None
+    valid_until: str | None = None
+
+    def as_dict(self) -> dict[str, Any]:
+        """Return a JSON friendly representation."""
+        return {
+            "id": self.id,
+            "type": self.type,
+            "priority": self.priority,
+            "title": self.title,
+            "text": self.text,
+            "url": self.url,
+            "valid_from": self.valid_from,
+            "valid_until": self.valid_until,
+        }
+
+
+@dataclass(slots=True)
 class Departure:
     """One departure from a stop."""
 
@@ -55,6 +85,7 @@ class Departure:
     cancelled: bool
     operator: str | None = None
     infos: list[str] = field(default_factory=list)
+    messages: list[Message] = field(default_factory=list)
 
     @property
     def time(self) -> datetime:
@@ -74,6 +105,7 @@ class Departure:
             "line": self.line,
             "direction": self.direction,
             "product": self.product,
+            "product_group": product_group(self.product_class),
             "planned": self.planned.isoformat(),
             "estimated": self.estimated.isoformat() if self.estimated else None,
             "delay": self.delay,
@@ -107,6 +139,7 @@ class Leg:
     arrival_platform: str | None
     cancelled: bool
     is_footpath: bool
+    messages: list[Message] = field(default_factory=list)
 
     @property
     def departure(self) -> datetime | None:
@@ -124,6 +157,9 @@ class Leg:
             "line": self.line,
             "direction": self.direction,
             "product": self.product,
+            "product_group": "footpath"
+            if self.is_footpath
+            else product_group(self.product_class),
             "origin": self.origin,
             "destination": self.destination,
             "departure_planned": _iso(self.departure_planned),
@@ -193,6 +229,11 @@ class Journey:
     def cancelled(self) -> bool:
         """True if any leg of the journey is cancelled."""
         return any(leg.cancelled for leg in self.legs)
+
+    @property
+    def messages(self) -> list[Message]:
+        """Notices of all legs, without duplicates."""
+        return unique_messages(m for leg in self.legs for m in leg.messages)
 
     @property
     def lines(self) -> list[str]:
@@ -271,6 +312,77 @@ def _info_texts(obj: dict[str, Any]) -> list[str]:
     return texts
 
 
+_TAG_RE = re.compile(r"<[^>]+>")
+_SPACE_RE = re.compile(r"[ \t]+")
+
+
+def _plain_text(value: str) -> str:
+    """Turn the HTML snippets of EFA notices into plain text."""
+    value = re.sub(r"(?i)<br\s*/?>|</p>", "\n", value)
+    value = html.unescape(_TAG_RE.sub("", value))
+    lines = (_SPACE_RE.sub(" ", line).strip() for line in value.splitlines())
+    return "\n".join(line for line in lines if line)
+
+
+def _validity(info: dict[str, Any]) -> tuple[str | None, str | None]:
+    """Split '16/12/2026 11:21 - 22/12/2026 05:00' into ISO strings (local time)."""
+    raw = (info.get("properties") or {}).get("incidentDateTime") or ""
+    parts = [p.strip() for p in raw.split(" - ")]
+    result: list[str | None] = []
+    for part in (parts + [""])[:2]:
+        try:
+            local = datetime.strptime(part, "%d/%m/%Y %H:%M").replace(tzinfo=_TZ)
+        except ValueError:
+            result.append(None)
+        else:
+            result.append(local.isoformat())
+    return result[0], result[1]
+
+
+def parse_messages(obj: dict[str, Any]) -> list[Message]:
+    """Parse the 'infos' of a stop event or journey leg."""
+    messages: list[Message] = []
+    for info in obj.get("infos") or []:
+        links = info.get("infoLinks") or [{}]
+        link = links[0]
+        title = (
+            link.get("subtitle") or link.get("title") or link.get("urlText") or ""
+        ).strip()
+        text = _plain_text(link.get("content") or link.get("htmlText") or "")
+        if not title and not text:
+            continue
+        valid_from, valid_until = _validity(info)
+        messages.append(
+            Message(
+                id=str(info.get("id") or title),
+                type=str(
+                    info.get("type")
+                    or (info.get("properties") or {}).get("infoType")
+                    or "info"
+                ),
+                priority=str(info.get("priority") or "normal"),
+                title=title or text.split("\n", 1)[0],
+                text=text or title,
+                url=link.get("url") or None,
+                valid_from=valid_from,
+                valid_until=valid_until,
+            )
+        )
+    return messages
+
+
+def unique_messages(messages: Iterable[Message]) -> list[Message]:
+    """Drop repeated notices (the same notice is attached to many departures)."""
+    seen: set[str] = set()
+    result: list[Message] = []
+    for msg in messages:
+        if msg.id in seen:
+            continue
+        seen.add(msg.id)
+        result.append(msg)
+    return result
+
+
 def _line_name(transportation: dict[str, Any]) -> str:
     if short := transportation.get("disassembledName"):
         return short
@@ -327,6 +439,7 @@ def parse_departures(data: dict[str, Any]) -> list[Departure]:
                 cancelled=_is_cancelled(event),
                 operator=(trans.get("operator") or {}).get("name"),
                 infos=_info_texts(event),
+                messages=parse_messages(event),
             )
         )
     return result
@@ -362,6 +475,7 @@ def parse_journeys(data: dict[str, Any]) -> list[Journey]:
                     arrival_platform=_platform(dest)[0],
                     cancelled=_is_cancelled(leg),
                     is_footpath=footpath,
+                    messages=parse_messages(leg),
                 )
             )
         if legs:

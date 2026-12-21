@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "sensor": {
+      "next_departure": { "default": "mdi:bus-clock" },
+      "next_connection": { "default": "mdi:train-car" },
+      "leave_in": { "default": "mdi:walk" },
+      "leave_at": { "default": "mdi:clock-start" },
+      "disruptions": {
+        "default": "mdi:alert-circle-outline",
+        "state": { "0": "mdi:check-circle-outline" }
+      }
+    }
+  }
+}

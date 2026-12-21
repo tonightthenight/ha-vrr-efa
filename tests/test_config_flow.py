@@ -102,8 +102,15 @@ async def test_connection_flow(hass: HomeAssistant) -> None:
     with patch(SETUP, return_value=True):
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"],
-            {"limit": 3, "offset": 5, "max_changes": 2, "scan_interval": 120},
+            {
+                "limit": 3,
+                "offset": 5,
+                "walk_time": 7,
+                "max_changes": 2,
+                "scan_interval": 120,
+            },
         )
     assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["options"]["walk_time"] == 7
     assert result["title"] == "Essen, Hauptbahnhof → Gelsenkirchen, Hbf"
     assert result["data"]["destination_id"] == GE.id
