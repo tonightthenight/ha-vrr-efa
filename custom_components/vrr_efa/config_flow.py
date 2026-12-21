@@ -43,6 +43,7 @@ from .const import (
     CONF_SELECTION,
     CONF_STOP_ID,
     CONF_STOP_NAME,
+    CONF_WALK_TIME,
     DEFAULT_LIMIT_CONNECTIONS,
     DEFAULT_LIMIT_DEPARTURES,
     DEFAULT_MAX_CHANGES,
@@ -52,8 +53,10 @@ from .const import (
     DOMAIN,
     ENTRY_TYPE_CONNECTION,
     ENTRY_TYPE_DEPARTURES,
+    MAX_WALK_TIME,
     MIN_SCAN_INTERVAL,
 )
+from .coordinator import walk_time
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -79,6 +82,9 @@ def departures_options_schema(defaults: dict[str, Any]) -> vol.Schema:
             vol.Required(
                 CONF_OFFSET, default=defaults.get(CONF_OFFSET, DEFAULT_OFFSET)
             ): _number(0, 120, "min"),
+            vol.Required(CONF_WALK_TIME, default=walk_time(defaults)): _number(
+                0, MAX_WALK_TIME, "min"
+            ),
             vol.Optional(
                 CONF_LINES,
                 description={"suggested_value": defaults.get(CONF_LINES, "")},
@@ -111,6 +117,9 @@ def connection_options_schema(defaults: dict[str, Any]) -> vol.Schema:
             vol.Required(
                 CONF_OFFSET, default=defaults.get(CONF_OFFSET, DEFAULT_OFFSET)
             ): _number(0, 240, "min"),
+            vol.Required(CONF_WALK_TIME, default=walk_time(defaults)): _number(
+                0, MAX_WALK_TIME, "min"
+            ),
             vol.Required(
                 CONF_MAX_CHANGES,
                 default=defaults.get(CONF_MAX_CHANGES, DEFAULT_MAX_CHANGES),

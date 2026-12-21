@@ -31,11 +31,13 @@
           "offset": "Lead time (minutes)",
           "lines": "Only these lines",
           "products": "Means of transport",
-          "scan_interval": "Update interval (seconds)"
+          "scan_interval": "Update interval (seconds)",
+          "walk_time": "Walk to the stop (minutes)"
         },
         "data_description": {
           "offset": "Departures earlier than this are hidden, e.g. your walk to the stop.",
-          "lines": "Comma separated, e.g. “302, U11, S2”. Empty = all lines."
+          "lines": "Comma separated, e.g. “302, U11, S2”. Empty = all lines.",
+          "walk_time": "Used by the “Leave in” sensors: time to leave = next reachable departure minus this walk."
         }
       },
       "origin": {
@@ -75,11 +77,13 @@
           "limit": "Number of connections",
           "offset": "Depart no earlier than (minutes)",
           "max_changes": "Maximum changes",
-          "scan_interval": "Update interval (seconds)"
+          "scan_interval": "Update interval (seconds)",
+          "walk_time": "Walk to the stop (minutes)"
         },
         "data_description": {
           "offset": "For example the time you need to reach the stop.",
-          "max_changes": "9 = no limit."
+          "max_changes": "9 = no limit.",
+          "walk_time": "Used by the “Leave in” sensors: time to leave = next reachable departure minus this walk."
         }
       }
     },
@@ -102,12 +106,14 @@
           "lines": "Only these lines",
           "products": "Means of transport",
           "scan_interval": "Update interval (seconds)",
-          "max_changes": "Maximum changes"
+          "max_changes": "Maximum changes",
+          "walk_time": "Walk to the stop (minutes)"
         },
         "data_description": {
           "offset": "For example the time you need to reach the stop.",
           "lines": "Comma separated, e.g. “302, U11, S2”. Empty = all lines.",
-          "max_changes": "9 = no limit."
+          "max_changes": "9 = no limit.",
+          "walk_time": "Used by the “Leave in” sensors: time to leave = next reachable departure minus this walk."
         }
       }
     }
@@ -143,6 +149,15 @@
       },
       "duration": {
         "name": "Travel time"
+      },
+      "leave_in": {
+        "name": "Leave in"
+      },
+      "leave_at": {
+        "name": "Leave at"
+      },
+      "disruptions": {
+        "name": "Disruptions"
       }
     }
   }

@@ -31,11 +31,13 @@
           "offset": "Vorlaufzeit (Minuten)",
           "lines": "Nur diese Linien",
           "products": "Verkehrsmittel",
-          "scan_interval": "Aktualisierungsintervall (Sekunden)"
+          "scan_interval": "Aktualisierungsintervall (Sekunden)",
+          "walk_time": "Fußweg zur Haltestelle (Minuten)"
         },
         "data_description": {
           "offset": "Abfahrten, die früher fahren, werden ausgeblendet, z. B. der Fußweg zur Haltestelle.",
-          "lines": "Kommagetrennt, z. B. „302, U11, S2“. Leer = alle Linien."
+          "lines": "Kommagetrennt, z. B. „302, U11, S2“. Leer = alle Linien.",
+          "walk_time": "Für die Sensoren „Losgehen in“: Losgehzeit = nächste erreichbare Abfahrt minus dieser Fußweg."
         }
       },
       "origin": {
@@ -75,11 +77,13 @@
           "limit": "Anzahl Verbindungen",
           "offset": "Frühestens abfahren in (Minuten)",
           "max_changes": "Maximale Umstiege",
-          "scan_interval": "Aktualisierungsintervall (Sekunden)"
+          "scan_interval": "Aktualisierungsintervall (Sekunden)",
+          "walk_time": "Fußweg zur Haltestelle (Minuten)"
         },
         "data_description": {
           "offset": "Zum Beispiel die Zeit, die du bis zur Haltestelle brauchst.",
-          "max_changes": "9 = keine Begrenzung."
+          "max_changes": "9 = keine Begrenzung.",
+          "walk_time": "Für die Sensoren „Losgehen in“: Losgehzeit = nächste erreichbare Abfahrt minus dieser Fußweg."
         }
       }
     },
@@ -102,12 +106,14 @@
           "lines": "Nur diese Linien",
           "products": "Verkehrsmittel",
           "scan_interval": "Aktualisierungsintervall (Sekunden)",
-          "max_changes": "Maximale Umstiege"
+          "max_changes": "Maximale Umstiege",
+          "walk_time": "Fußweg zur Haltestelle (Minuten)"
         },
         "data_description": {
           "offset": "Zum Beispiel die Zeit, die du bis zur Haltestelle brauchst.",
           "lines": "Kommagetrennt, z. B. „302, U11, S2“. Leer = alle Linien.",
-          "max_changes": "9 = keine Begrenzung."
+          "max_changes": "9 = keine Begrenzung.",
+          "walk_time": "Für die Sensoren „Losgehen in“: Losgehzeit = nächste erreichbare Abfahrt minus dieser Fußweg."
         }
       }
     }
@@ -143,6 +149,15 @@
       },
       "duration": {
         "name": "Fahrtdauer"
+      },
+      "leave_in": {
+        "name": "Losgehen in"
+      },
+      "leave_at": {
+        "name": "Losgehen um"
+      },
+      "disruptions": {
+        "name": "Störungsmeldungen"
       }
     }
   }

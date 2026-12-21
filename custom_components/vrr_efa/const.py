@@ -38,6 +38,7 @@ CONF_PRODUCTS: Final = "products"
 CONF_OFFSET: Final = "offset"
 CONF_SCAN_INTERVAL: Final = "scan_interval"
 CONF_MAX_CHANGES: Final = "max_changes"
+CONF_WALK_TIME: Final = "walk_time"
 
 DEFAULT_LIMIT_DEPARTURES: Final = 10
 DEFAULT_LIMIT_CONNECTIONS: Final = 3
@@ -46,6 +47,11 @@ DEFAULT_SCAN_DEPARTURES: Final = 120
 DEFAULT_SCAN_CONNECTION: Final = 300
 MIN_SCAN_INTERVAL: Final = 60
 DEFAULT_MAX_CHANGES: Final = 9
+MAX_WALK_TIME: Final = 60
+
+# Lovelace card shipped with the integration.
+CARD_URL: Final = "/vrr_efa/vrr-efa-card.js"
+CARD_FILE: Final = "frontend/vrr-efa-card.js"
 
 REQUEST_TIMEOUT: Final = timedelta(seconds=20)
 
