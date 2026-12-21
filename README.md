@@ -1,3 +1,5 @@
+<img src="custom_components/vrr_efa/brand/icon.png" alt="Icon" width="96" align="right">
+
 # VRR Fahrplanauskunft für Home Assistant
 
 Custom Integration (HACS) für die offene EFA-Schnittstelle des Verkehrsverbunds Rhein-Ruhr (VRR, `openservice.vrr.de`, rapidJSON).
@@ -91,3 +93,7 @@ python scripts/live_check.py "Essen Hbf" "Gelsenkirchen Hbf"   # Live-Abfrage
 ```
 
 Lizenz: MIT (siehe `LICENSE`). Dieses Projekt steht in keiner Verbindung zum VRR.
+
+## Icon
+
+Das Icon liegt unter `custom_components/vrr_efa/brand/` und wird ab Home Assistant 2026.3 automatisch angezeigt. Die Vektorquelle ist `assets/icon.svg`. Es ist ein eigenes Motiv und enthält kein Logo des VRR.
